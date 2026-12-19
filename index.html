@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>To be: esercizi di inglese</title>
+<meta name="claude:search" content="App di esercizi per imparare il verbo inglese to be (am, is, are, was, were). Si sceglie un livello, si risponde a scelta multipla o scrivendo, e si ricevono spiegazioni in italiano. Simile a un quiz di grammatica per principianti.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#e9eff7;--card:#ffffff;--ink:#13203d;--mute:#5a6785;--line:#cdd7e8;--blue:#2744e8;--blueink:#fff;--ok:#127a52;--okbg:#d9f3e8;--bad:#b3243b;--badbg:#fbe0e5;--gap:#fff3b0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#172038;--ink:#e8edfb;--mute:#9aa7c7;--line:#2b3757;--blue:#8da0ff;--blueink:#0e1424;--ok:#5fdca8;--okbg:#12382b;--bad:#ff8fa3;--badbg:#42202a;--gap:#5a4d12}}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#172038;--ink:#e8edfb;--mute:#9aa7c7;--line:#2b3757;--blue:#8da0ff;--blueink:#0e1424;--ok:#5fdca8;--okbg:#12382b;--bad:#ff8fa3;--badbg:#42202a;--gap:#5a4d12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Work Sans",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,.big{font-family:"Bricolage Grotesque","Work Sans",sans-serif;letter-spacing:-.01em}
+h1{font-size:2rem;line-height:1.1;margin:8px 0 6px;font-weight:800}
+h2{font-size:1.25rem;margin:0 0 10px}
+p{margin:0 0 12px}.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:11px 16px;min-height:46px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.primary{background:var(--blue);color:var(--blueink);border-color:var(--blue);font-weight:600}
+.levels{display:grid;gap:10px}
+.lvl{text-align:left;padding:14px 16px}.lvl b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem}
+.lvl small{color:var(--mute)}.lvl:hover{border-color:var(--blue)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:42px}.seg button[aria-pressed="true"]{background:var(--blue);color:var(--blueink);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.sent{font-size:1.65rem;line-height:1.4;font-weight:800;margin:14px 0 6px}
+.gap{display:inline-block;min-width:3.2ch;padding:0 .35em;border-bottom:4px solid var(--blue);background:var(--gap);border-radius:6px 6px 0 0;text-align:center}
+.gap.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.gap.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.hint{font-size:.95rem;color:var(--mute);margin-bottom:14px;min-height:1.4em}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.opts button{font-size:1.15rem;font-weight:600}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.opts button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+input[type=text]{width:100%;font:inherit;font-size:1.2rem;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.98rem}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}.fb b{display:block}
+.fb span{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.98rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute)}
+.score{font-family:"Bricolage Grotesque",sans-serif;font-size:3.4rem;font-weight:800;line-height:1}
+.mistake{padding:10px 0;border-top:1px solid var(--line)}
+.mistake .you{color:var(--bad)}.mistake .right{color:var(--ok);font-weight:600}
+.link{background:none;border:0;color:var(--blue);text-decoration:underline;padding:6px 0;min-height:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var Q=[
+// level 1: presente affermativo
+{l:1,s:"I ___ from Italy.",a:["am"],o:["am","is","are"],t:"Con I si usa sempre am."},
+{l:1,s:"She ___ a doctor.",a:["is"],o:["am","is","are"],t:"He, she, it vogliono is."},
+{l:1,s:"They ___ at school.",a:["are"],o:["am","is","are"],t:"We, you, they vogliono are."},
+{l:1,s:"We ___ good friends.",a:["are"],o:["am","is","are"],t:"We vuole are."},
+{l:1,s:"He ___ tired today.",a:["is"],o:["am","is","are"],t:"He vuole is."},
+{l:1,s:"You ___ very kind.",a:["are"],o:["am","is","are"],t:"You vuole are, singolare o plurale."},
+{l:1,s:"It ___ a big city.",a:["is"],o:["am","is","are"],t:"It vuole is."},
+{l:1,s:"My parents ___ at home.",a:["are"],o:["am","is","are"],t:"My parents = they, quindi are."},
+{l:1,s:"The cat ___ on the sofa.",a:["is"],o:["am","is","are"],t:"The cat = it, quindi is."},
+{l:1,s:"Maria and I ___ students.",a:["are"],o:["am","is","are"],t:"Maria and I = we, quindi are."},
+{l:1,s:"I ___ hungry.",a:["am"],o:["am","is","are"],t:"Con I si usa sempre am."},
+{l:1,s:"The book ___ on the table.",a:["is"],o:["am","is","are"],t:"The book = it, quindi is."},
+// level 2: negativa e domande
+{l:2,s:"He ___ happy. (negativa)",a:["isn't","is not"],o:["isn't","aren't","am not"],t:"Negativa: is not, in forma breve isn't."},
+{l:2,s:"I ___ tired. (negativa)",a:["am not","'m not"],o:["isn't","aren't","am not"],t:"Con I la forma è am not (I'm not). Non esiste amn't."},
+{l:2,s:"They ___ at home. (negativa)",a:["aren't","are not"],o:["isn't","aren't","am not"],t:"Negativa: are not, in forma breve aren't."},
+{l:2,s:"___ you a student? (domanda)",a:["are"],o:["Is","Are","Am"],t:"Nelle domande il verbo va prima del soggetto."},
+{l:2,s:"___ she your sister? (domanda)",a:["is"],o:["Is","Are","Am"],t:"Domanda con she: Is she…?"},
+{l:2,s:"___ I late? (domanda)",a:["am"],o:["Is","Are","Am"],t:"Domanda con I: Am I…?"},
+{l:2,s:"___ they from Spain? (domanda)",a:["are"],o:["Is","Are","Am"],t:"Domanda con they: Are they…?"},
+{l:2,s:"Where ___ he from?",a:["is"],o:["is","are","am"],t:"Dopo where, il verbo concorda con he: is."},
+{l:2,s:"How old ___ you?",a:["are"],o:["is","are","am"],t:"In inglese l’età si chiede con to be: How old are you?"},
+{l:2,s:"What ___ your name?",a:["is"],o:["is","are","am"],t:"Your name è singolare, quindi is."},
+{l:2,s:"We ___ late for class. (negativa)",a:["aren't","are not"],o:["isn't","aren't","am not"],t:"Negativa con we: aren't."},
+{l:2,s:"___ it cold today? (domanda)",a:["is"],o:["Is","Are","Am"],t:"Domanda con it: Is it…?"},
+// level 3: passato
+{l:3,s:"I ___ at home yesterday.",a:["was"],o:["was","were"],t:"Passato: I, he, she, it usano was."},
+{l:3,s:"They ___ late last night.",a:["were"],o:["was","were"],t:"Passato: we, you, they usano were."},
+{l:3,s:"She ___ happy at the party.",a:["was"],o:["was","were"],t:"She vuole was."},
+{l:3,s:"We ___ in Rome last year.",a:["were"],o:["was","were"],t:"We vuole were."},
+{l:3,s:"___ you tired yesterday? (domanda)",a:["were"],o:["Was","Were"],t:"Con you si usa sempre were."},
+{l:3,s:"The film ___ boring.",a:["was"],o:["was","were"],t:"The film = it, quindi was."},
+{l:3,s:"He ___ at school. (negativa)",a:["wasn't","was not"],o:["wasn't","weren't"],t:"Negativa: was not, in forma breve wasn't."},
+{l:3,s:"You ___ right.",a:["were"],o:["was","were"],t:"You vuole were."},
+{l:3,s:"___ it a good trip? (domanda)",a:["was"],o:["Was","Were"],t:"Domanda con it: Was it…?"},
+{l:3,s:"They ___ at the cinema. (negativa)",a:["weren't","were not"],o:["wasn't","weren't"],t:"Negativa: were not, in forma breve weren't."},
+{l:3,s:"Where ___ you last summer?",a:["were"],o:["was","were"],t:"You vuole were."},
+{l:3,s:"It ___ cold this morning.",a:["was"],o:["was","were"],t:"It vuole was."}
+];
+var LV={1:["Presente: am, is, are","Scegli la forma giusta per ogni soggetto"],2:["Negativa e domande","isn’t, aren’t, Is she…? Are you…?"],3:["Passato: was, were","I was, they were, e le loro negative"],0:["Mix di tutto","Domande da tutti i livelli"]};
+var app=document.getElementById("app"),S={mode:"choice"},best={};
+try{best=JSON.parse(localStorage.getItem("tobe-best")||"{}")}catch(e){best={}}
+function norm(x){return x.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim()}
+function show(t){return t.replace(/'/g,"’")}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function el(h){app.innerHTML=h}
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+function home(){
+  var h='<h1>To be</h1><p class="mute">Esercizi per allenarti con il verbo più importante dell’inglese. Ogni sessione ha 10 domande con spiegazioni in italiano.</p>';
+  h+='<div class="card"><h2>Come vuoi rispondere?</h2><div class="seg" role="group" aria-label="Modalità"><button data-m="choice" aria-pressed="'+(S.mode=="choice")+'">Scelta multipla</button><button data-m="type" aria-pressed="'+(S.mode=="type")+'">Scrivi tu</button></div></div>';
+  h+='<div class="levels">';
+  [1,2,3,0].forEach(function(k){h+='<button class="lvl card" data-l="'+k+'" style="margin:0"><b>'+LV[k][0]+'</b><small>'+LV[k][1]+(best[k]!=null?' · record '+best[k]+'/10':'')+'</small></button>'});
+  h+='</div><div class="card"><button class="link" id="ref">Ripasso rapido: le forme di to be</button></div>';
+  el(h);
+  app.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){S.mode=b.dataset.m;home()}});
+  app.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){start(+b.dataset.l)}});
+  document.getElementById("ref").onclick=ref;
+}
+function ref(){
+  el('<h1>Ripasso</h1><div class="card"><h2>Presente</h2><table><tr><th>Soggetto</th><th>Affermativa</th><th>Negativa</th></tr><tr><td>I</td><td>am (I’m)</td><td>am not (I’m not)</td></tr><tr><td>he / she / it</td><td>is (he’s)</td><td>isn’t</td></tr><tr><td>we / you / they</td><td>are (we’re)</td><td>aren’t</td></tr></table></div><div class="card"><h2>Passato</h2><table><tr><th>Soggetto</th><th>Affermativa</th><th>Negativa</th></tr><tr><td>I / he / she / it</td><td>was</td><td>wasn’t</td></tr><tr><td>we / you / they</td><td>were</td><td>weren’t</td></tr></table></div><div class="card"><h2>Domande</h2><p>Il verbo passa davanti al soggetto: <b>Are you</b> ready? <b>Was she</b> at home? Con le parole interrogative: Where <b>is</b> he from?</p></div><button class="primary" id="back">Torna agli esercizi</button>');
+  document.getElementById("back").onclick=home;
+}
+function start(l){
+  var pool=Q.filter(function(q){return l==0||q.l==l});
+  S.lvl=l;S.qs=shuf(pool).slice(0,10);S.i=0;S.score=0;S.miss=[];S.done=false;ask();
+}
+function ask(){
+  var q=S.qs[S.i],n=S.qs.length;
+  var h='<div class="row"><button class="link" id="quit">Esci</button><span class="mute">Domanda '+(S.i+1)+' di '+n+' · punti '+S.score+'</span></div>';
+  h+='<div class="bar" aria-hidden="true"><i style="width:'+(S.i/n*100)+'%"></i></div>';
+  h+='<div class="card"><div class="sent big" id="sent">'+esc(q.s).replace("___",'<span class="gap" id="gap">&nbsp;&nbsp;&nbsp;</span>')+'</div><div class="hint" id="hint"></div>';
+  if(S.mode=="choice"){h+='<div class="opts">'+shuf(q.o).map(function(o){return '<button data-o="'+esc(o.toLowerCase())+'">'+show(o)+'</button>'}).join("")+'</div>'}
+  else{h+='<input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="La tua risposta" placeholder="Scrivi la parola mancante"><button class="primary" id="go">Controlla</button>'}
+  h+='<div id="fb" aria-live="polite"></div></div>';
+  el(h);
+  document.getElementById("quit").onclick=home;
+  if(S.mode=="choice"){app.querySelectorAll(".opts button").forEach(function(b){b.onclick=function(){check(b.dataset.o,b)}})}
+  else{var inp=document.getElementById("in");inp.focus();document.getElementById("go").onclick=function(){if(inp.value.trim())check(inp.value)};inp.onkeydown=function(e){if(e.key=="Enter"&&inp.value.trim())check(inp.value)}}
+}
+function check(val,btn){
+  var q=S.qs[S.i],v=norm(val),ok=q.a.some(function(a){return norm(a)==v||(v.replace(/\s/g,"")==norm(a).replace(/\s/g,""))});
+  if(!ok&&q.a.indexOf("'m not")>-1&&v=="i'm not")ok=true;
+  var right=show(q.a[0]),gap=document.getElementById("gap");
+  gap.textContent=show(ok?val.trim():q.a[0]);gap.className="gap "+(ok?"ok":"bad");
+  if(S.mode=="choice"){app.querySelectorAll(".opts button").forEach(function(b){b.disabled=true;if(q.a.some(function(a){return norm(a)==b.dataset.o}))b.classList.add("ok");});if(!ok)btn.classList.add("bad")}
+  else{document.getElementById("in").disabled=true;document.getElementById("go").style.display="none"}
+  if(ok)S.score++;else S.miss.push({s:q.s,you:val.trim(),right:q.a[0],t:q.t});
+  var last=S.i==S.qs.length-1;
+  document.getElementById("fb").innerHTML='<div class="fb '+(ok?"ok":"bad")+'"><b>'+(ok?"Corretto.":"Non esatto. Risposta giusta: "+right)+'</b><span>'+show(q.t)+'</span></div><p style="margin-top:14px"><button class="primary" id="next">'+(last?"Vedi il risultato":"Avanti")+'</button></p>';
+  var nx=document.getElementById("next");nx.focus();
+  nx.onclick=function(){if(last)finish();else{S.i++;ask()}};
+}
+function finish(){
+  var sc=S.score,n=S.qs.length,rec=false;
+  if(best[S.lvl]==null||sc>best[S.lvl]){best[S.lvl]=sc;rec=true;try{localStorage.setItem("tobe-best",JSON.stringify(best))}catch(e){}}
+  var msg=sc==n?"Perfetto. Nessun errore.":sc>=8?"Ottimo lavoro.":sc>=5?"Buon inizio, ripassa gli errori qui sotto.":"Serve ancora un po’ di pratica: guarda il ripasso.";
+  var h='<h1>Risultato</h1><div class="card"><div class="score">'+sc+'/'+n+'</div><p style="margin-top:10px">'+msg+(rec&&sc>0?" Nuovo record per questo livello.":"")+'</p></div>';
+  if(S.miss.length){h+='<div class="card"><h2>Da rivedere</h2>'+S.miss.map(function(m){return '<div class="mistake"><div>'+esc(m.s).replace("___","<b>___</b>")+'</div><div><span class="you">Tu: '+show(esc(m.you))+'</span> · <span class="right">Giusto: '+show(m.right)+'</span></div><div class="mute">'+show(m.t)+'</div></div>'}).join("")+'</div>'}
+  h+='<p><button class="primary" id="again">Riprova questo livello</button> <button id="menu">Menu</button></p>';
+  el(h);
+  document.getElementById("again").onclick=function(){start(S.lvl)};
+  document.getElementById("menu").onclick=home;
+}
+home();
+</script>
+</body>
+</html>
